@@ -1,0 +1,36 @@
+---
+# Main Ansible playbook for Odoo DevOps deployment
+# This playbook orchestrates the entire server setup
+
+- name: Odoo DevOps Server Setup
+  hosts: all
+  become: yes
+  vars:
+    ansible_python_interpreter: /usr/bin/python3
+    
+  pre_tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+      when: ansible_os_family == "Debian"
+      
+    - name: Update yum cache
+      yum:
+        update_cache: yes
+      when: ansible_os_family == "RedHat"
+
+  roles:
+    - role: common
+      tags: common
+    - role: docker
+      tags: docker
+    - role: firewall
+      tags: firewall
+    - role: security
+      tags: security
+
+  post_tasks:
+    - name: Display completion message
+      debug:
+        msg: "Server setup completed successfully. You can now proceed with Odoo deployment."

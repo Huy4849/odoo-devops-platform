@@ -1,0 +1,28 @@
+# Ansible Inventory File Example
+# Copy this file to hosts and update with your server information
+
+[odoo_servers]
+# Production server
+odoo-prod ansible_host=your-server-ip ansible_user=root
+
+# Staging server (optional)
+# odoo-staging ansible_host=your-staging-ip ansible_user=root
+
+[odoo_servers:vars]
+# Common variables for all servers
+ansible_python_interpreter=/usr/bin/python3
+odoo_environment=production
+odoo_domain=odoo.example.com
+
+# Docker users
+docker_users:
+  - odoo
+  - deploy
+
+# SSH keys for odoo user (optional)
+# odoo_ssh_keys:
+#   - "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQ..."
+
+# Security settings
+ssh_keys_only=false
+fail2ban_enabled=true

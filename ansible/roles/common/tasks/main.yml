@@ -1,0 +1,59 @@
+---
+# Common system setup tasks
+
+- name: Install essential packages
+  package:
+    name:
+      - curl
+      - wget
+      - git
+      - vim
+      - htop
+      - net-tools
+      - ca-certificates
+      - software-properties-common
+    state: present
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Install essential packages (RedHat)
+  yum:
+    name:
+      - curl
+      - wget
+      - git
+      - vim
+      - htop
+      - net-tools
+      - ca-certificates
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Create odoo user
+  user:
+    name: odoo
+    group: docker
+    shell: /bin/bash
+    create_home: yes
+    append: yes
+
+- name: Create project directories
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: odoo
+    group: odoo
+    mode: '0755'
+  loop:
+    - /opt/odoo
+    - /opt/odoo/backups
+    - /opt/odoo/logs
+    - /opt/odoo/data
+
+- name: Set up SSH key for odoo user
+  authorized_key:
+    user: odoo
+    state: present
+    key: "{{ item }}"
+  loop: "{{ odoo_ssh_keys | default([]) }}"
+  when: odoo_ssh_keys is defined

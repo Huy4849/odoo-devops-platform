@@ -1,0 +1,63 @@
+# Environment files
+config/.env
+*.env
+.env.local
+
+# Backup files
+backups/
+*.sql.gz
+*.tar.gz
+*.enc
+
+# Logs
+logs/
+*.log
+
+# SSL certificates
+security/ssl/*.pem
+security/ssl/*.key
+security/ssl/*.crt
+!security/ssl/.gitkeep
+
+# Ansible
+ansible/inventory/hosts
+ansible/inventory/*_hosts
+*.retry
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# SSH keys (if stored locally)
+.ssh/
+*.pem
+!ansible/roles/*/files/*.pem
+
+# Sensitive data
+secrets/
+*.secret

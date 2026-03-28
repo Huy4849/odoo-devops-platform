@@ -1,0 +1,12 @@
+---
+# Security handlers
+
+- name: restart fail2ban
+  systemd:
+    name: fail2ban
+    state: restarted
+
+- name: restart sshd
+  systemd:
+    name: sshd
+    state: restarted

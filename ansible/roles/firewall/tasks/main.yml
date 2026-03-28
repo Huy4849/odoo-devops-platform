@@ -1,0 +1,69 @@
+---
+# Firewall configuration
+
+- name: Install UFW (Debian)
+  package:
+    name: ufw
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install firewalld (RedHat)
+  package:
+    name: firewalld
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Configure UFW default policies
+  ufw:
+    rule: "{{ item.rule }}"
+    direction: "{{ item.direction }}"
+    policy: "{{ item.policy }}"
+  loop:
+    - { rule: default, direction: incoming, policy: deny }
+    - { rule: default, direction: outgoing, policy: allow }
+  when: ansible_os_family == "Debian"
+
+- name: Allow SSH
+  ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+  when: ansible_os_family == "Debian"
+
+- name: Allow HTTP
+  ufw:
+    rule: allow
+    port: "80"
+    proto: tcp
+  when: ansible_os_family == "Debian"
+
+- name: Allow HTTPS
+  ufw:
+    rule: allow
+    port: "443"
+    proto: tcp
+  when: ansible_os_family == "Debian"
+
+- name: Enable UFW
+  ufw:
+    state: enabled
+  when: ansible_os_family == "Debian"
+
+- name: Start and enable firewalld
+  systemd:
+    name: firewalld
+    state: started
+    enabled: yes
+  when: ansible_os_family == "RedHat"
+
+- name: Configure firewalld services
+  firewalld:
+    service: "{{ item }}"
+    permanent: yes
+    state: enabled
+    immediate: yes
+  loop:
+    - ssh
+    - http
+    - https
+  when: ansible_os_family == "RedHat"
